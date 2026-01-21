@@ -1,0 +1,32 @@
+CORRECT FIRESTORE RULES FOR FLATMATE JOURNAL
+============================================
+
+Copy and paste these rules into:
+Firebase Console → Firestore Database → Rules tab → Publish
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow everyone to read all documents
+    match /{document=**} {
+      allow read: if true;
+    }
+
+    // Users can create and update their profiles
+    match /users/{userId} {
+      allow create, update: if true;
+      allow delete: if false;
+    }
+
+    // Anyone can create and update entries (for reactions/comments)
+    match /entries/{entryId} {
+      allow create, update: if true;
+      allow delete: if false;
+    }
+  }
+}
+
+IMPORTANT: Do NOT use rules with "request.auth" or "isAuthenticated()"
+Those are for Firebase Authentication, which this app doesn't use.
+
+This app uses simple username login (localStorage), not Firebase Auth.

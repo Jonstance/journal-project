@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="192" height="192" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="192" height="192" fill="url(#grad)" rx="28.799999999999997"/>
+
+  <!-- Book icon -->
+  <rect x="48" y="38.400000000000006" width="96" height="115.19999999999999"
+        fill="white" opacity="0.95" rx="3.84"/>
+
+  <!-- Lines on book -->
+  
+  <rect x="57.599999999999994" y="53.760000000000005" width="76.80000000000001" height="3.84"
+        fill="#667eea" opacity="0.3" rx="1.92"/>
+  <rect x="57.599999999999994" y="69.12" width="76.80000000000001" height="3.84"
+        fill="#667eea" opacity="0.3" rx="1.92"/>
+  <rect x="57.599999999999994" y="84.48000000000002" width="76.80000000000001" height="3.84"
+        fill="#667eea" opacity="0.3" rx="1.92"/>
+  <rect x="57.599999999999994" y="99.84" width="76.80000000000001" height="3.84"
+        fill="#667eea" opacity="0.3" rx="1.92"/>
+  <rect x="57.599999999999994" y="115.20000000000002" width="76.80000000000001" height="3.84"
+        fill="#667eea" opacity="0.3" rx="1.92"/>
+
+  <!-- Bookmark -->
+  <path d="M 134.39999999999998 38.400000000000006 L 144 38.400000000000006 L 144 96 L 139.2 86.4 L 134.39999999999998 96 Z"
+        fill="#764ba2" opacity="0.9"/>
+</svg>

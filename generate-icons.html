@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate PWA Icons</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            text-align: center;
+        }
+        canvas {
+            border: 1px solid #ccc;
+            margin: 10px;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>PWA Icon Generator for Flatmate Journal</h1>
+        <p>Right-click on each icon below and "Save image as..."</p>
+
+        <div>
+            <h3>icon-192.png (192x192)</h3>
+            <canvas id="icon192" width="192" height="192"></canvas>
+        </div>
+
+        <div>
+            <h3>icon-512.png (512x512)</h3>
+            <canvas id="icon512" width="512" height="512"></canvas>
+        </div>
+
+        <div>
+            <h3>icon.png (for general use)</h3>
+            <canvas id="icon" width="512" height="512"></canvas>
+        </div>
+    </div>
+
+    <script>
+        function drawIcon(canvas) {
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+            const padding = size * 0.15;
+
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+
+            // Draw rounded rectangle background
+            const radius = size * 0.25;
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.moveTo(radius, 0);
+            ctx.lineTo(size - radius, 0);
+            ctx.quadraticCurveTo(size, 0, size, radius);
+            ctx.lineTo(size, size - radius);
+            ctx.quadraticCurveTo(size, size, size - radius, size);
+            ctx.lineTo(radius, size);
+            ctx.quadraticCurveTo(0, size, 0, size - radius);
+            ctx.lineTo(0, radius);
+            ctx.quadraticCurveTo(0, 0, radius, 0);
+            ctx.fill();
+
+            // Draw book/journal
+            const bookWidth = size * 0.45;
+            const bookHeight = size * 0.61;
+            const bookX = (size - bookWidth) / 2;
+            const bookY = (size - bookHeight) / 2;
+            const bookRadius = size * 0.025;
+
+            // Book background
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+            ctx.beginPath();
+            ctx.moveTo(bookX + bookRadius, bookY);
+            ctx.lineTo(bookX + bookWidth - bookRadius, bookY);
+            ctx.quadraticCurveTo(bookX + bookWidth, bookY, bookX + bookWidth, bookY + bookRadius);
+            ctx.lineTo(bookX + bookWidth, bookY + bookHeight - bookRadius);
+            ctx.quadraticCurveTo(bookX + bookWidth, bookY + bookHeight, bookX + bookWidth - bookRadius, bookY + bookHeight);
+            ctx.lineTo(bookX + bookRadius, bookY + bookHeight);
+            ctx.quadraticCurveTo(bookX, bookY + bookHeight, bookX, bookY + bookHeight - bookRadius);
+            ctx.lineTo(bookX, bookY + bookRadius);
+            ctx.quadraticCurveTo(bookX, bookY, bookX + bookRadius, bookY);
+            ctx.fill();
+
+            // Draw lines on the book
+            const lineHeight = size * 0.023;
+            const lineRadius = lineHeight / 2;
+            const lineMargin = size * 0.04;
+            const lineSpacing = size * 0.08;
+            const lineStartY = bookY + lineMargin + size * 0.04;
+
+            ctx.fillStyle = 'rgba(102, 126, 234, 0.3)';
+            for (let i = 0; i < 6; i++) {
+                const y = lineStartY + (i * lineSpacing);
+                const lineWidth = i === 2 || i === 4 ? bookWidth * 0.65 : bookWidth * 0.83;
+
+                ctx.beginPath();
+                ctx.moveTo(bookX + lineMargin + lineRadius, y);
+                ctx.lineTo(bookX + lineMargin + lineWidth - lineRadius, y);
+                ctx.arc(bookX + lineMargin + lineWidth - lineRadius, y + lineRadius, lineRadius, -Math.PI/2, Math.PI/2);
+                ctx.lineTo(bookX + lineMargin + lineRadius, y + lineHeight);
+                ctx.arc(bookX + lineMargin + lineRadius, y + lineRadius, lineRadius, Math.PI/2, -Math.PI/2);
+                ctx.fill();
+            }
+
+            // Draw bookmark
+            const bookmarkWidth = size * 0.06;
+            const bookmarkHeight = size * 0.27;
+            const bookmarkX = bookX + bookWidth - bookmarkWidth;
+            const bookmarkY = bookY;
+
+            ctx.fillStyle = 'rgba(118, 75, 162, 0.9)';
+            ctx.beginPath();
+            ctx.moveTo(bookmarkX, bookmarkY);
+            ctx.lineTo(bookmarkX + bookmarkWidth, bookmarkY);
+            ctx.lineTo(bookmarkX + bookmarkWidth, bookmarkY + bookmarkHeight);
+            ctx.lineTo(bookmarkX + bookmarkWidth/2, bookmarkY + bookmarkHeight - bookmarkWidth/2);
+            ctx.lineTo(bookmarkX, bookmarkY + bookmarkHeight);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        // Generate all icons
+        drawIcon(document.getElementById('icon192'));
+        drawIcon(document.getElementById('icon512'));
+        drawIcon(document.getElementById('icon'));
+    </script>
+</body>
+</html>

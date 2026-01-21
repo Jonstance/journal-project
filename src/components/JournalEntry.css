@@ -1,0 +1,254 @@
+.journal-entry {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 16px;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.entry-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.author-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.author-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 16px;
+}
+
+.entry-date {
+  font-size: 12px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.entry-content {
+  margin-bottom: 16px;
+  color: #444;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.entry-content h1 {
+  font-size: 24px;
+  margin: 16px 0 8px 0;
+}
+
+.entry-content h2 {
+  font-size: 20px;
+  margin: 14px 0 8px 0;
+}
+
+.entry-content h3 {
+  font-size: 18px;
+  margin: 12px 0 8px 0;
+}
+
+.entry-content p {
+  margin: 8px 0;
+}
+
+.entry-content ul, .entry-content ol {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+
+.entry-content blockquote {
+  border-left: 4px solid #667eea;
+  margin: 12px 0;
+  padding-left: 16px;
+  color: #666;
+  font-style: italic;
+}
+
+.entry-content code {
+  background: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.entry-content pre {
+  background: #f5f5f5;
+  padding: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.entry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.entry-tag {
+  padding: 4px 12px;
+  background: #e8eeff;
+  color: #667eea;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.entry-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.reactions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reaction-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border: 2px solid #e0e0e0;
+  background: white;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.reaction-button:hover {
+  border-color: #667eea;
+  background: #f0f4ff;
+  transform: scale(1.05);
+}
+
+.reaction-button.reacted {
+  border-color: #667eea;
+  background: #e8eeff;
+}
+
+.reaction-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.comment-toggle {
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.comment-toggle:hover {
+  color: #667eea;
+}
+
+.comments-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.comments-list {
+  margin-bottom: 16px;
+}
+
+.comment {
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.comment-author {
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.comment-content {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.comment-date {
+  font-size: 11px;
+  color: #999;
+}
+
+.comment-form {
+  display: flex;
+  gap: 8px;
+}
+
+.comment-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.comment-form input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.comment-form input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.comment-form button {
+  padding: 10px 20px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.comment-form button:hover:not(:disabled) {
+  background: #5568d3;
+}
+
+.comment-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
